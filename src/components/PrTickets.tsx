@@ -25,7 +25,7 @@ export default function PrTickets({ columns = 3 }: { columns?: number }) {
     <div
       className="relative grid h-full gap-3 overflow-hidden"
       style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, maskImage: "linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent)" }}
-      aria-label={`${prs.length} merged pull requests`}
+      aria-label="A selection of my merged pull requests"
     >
       {cols.map((col, c) => (
         <div key={c} className="overflow-hidden">

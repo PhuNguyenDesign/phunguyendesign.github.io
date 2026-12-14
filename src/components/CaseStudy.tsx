@@ -147,10 +147,13 @@ export function Figure({
   height,
   from = "up",
   delay,
+  frame,
 }: {
   src: string;
   alt: string;
   caption?: string;
+  /** Thin outline, for screenshots whose background matches the page */
+  frame?: boolean;
   ratio?: string;
   video?: boolean;
   width?: number;
@@ -158,7 +161,7 @@ export function Figure({
   from?: FloatFrom;
   delay?: number;
 }) {
-  const media: React.CSSProperties = { width: "100%", display: "block", aspectRatio: ratio, objectFit: ratio ? "cover" : undefined, backgroundColor: "#DFE0E1" };
+  const media: React.CSSProperties = { width: "100%", display: "block", aspectRatio: ratio, objectFit: ratio ? "cover" : undefined, backgroundColor: "#DFE0E1", boxShadow: frame ? "0 0 0 1px rgba(56,56,59,0.14)" : undefined };
   return (
     <FloatIn from={from} delay={delay}>
       <figure style={{ margin: 0 }}>

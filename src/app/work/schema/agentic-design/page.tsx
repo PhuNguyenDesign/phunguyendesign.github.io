@@ -108,11 +108,11 @@ export default function SchemaAgenticPage() {
       <Section title="Designing by Prompting" layout="stack">
         <Body>
           On a retail analytics platform for a client, our technical lead set up a repository where the design system’s rules lived in
-          instruction files that AI agents follow by default. Inside that setup, I designed about twenty components and
-          three product modules by describing them to Claude Code, then reviewing and correcting what it built.
+          instruction files that AI agents follow by default. Inside that setup, I designed 32 components and
+          five product modules by describing them to Claude Code, then reviewing and correcting what it built.
         </Body>
         <Body last>
-          Over two months I opened 27 pull requests this way. Most of them were generated with Claude Code and then
+          29 of the pull requests I opened this way were merged. Most of them were generated with Claude Code and then
           shaped by hand.
         </Body>
         <Spacer />
@@ -189,7 +189,7 @@ export default function SchemaAgenticPage() {
           <BuiltCarousel items={built} />
         </div>
         <p style={{ fontSize: "0.8125rem", color: faint, marginTop: "12px" }}>
-          Components from my merged pull requests, captured from the design system’s showcase with synthetic data.
+          A selection of components from my merged pull requests, captured from the design system’s showcase with synthetic data.
         </p>
       </Section>
 

@@ -12,17 +12,16 @@ const subProjects = [
   { href: "/work/schema/mobile", label: "Mobile Work", category: "Product Design · Mobile", year: "2024 - 2026", image: "/schema/mobile.svg", preview: "/schema/mobile/collage-still.jpg", blurb: "Visual course progress, and the shared design file behind the Open edX app." },
   { href: "/work/schema/agentic-design", label: "Agentic Design", category: "Product Design · AI", year: "2026", image: "/schema/agentic.svg", blurb: "Designing through AI agents, and designing the AI interfaces themselves." },
   { href: "/work/schema/design-system", label: "Design System Work", category: "Design Systems", year: "2025 - 2026", image: "/schema/designsystem.svg", preview: "/schema/design-system/collage-still.jpg", blurb: "Components and modules for a retail analytics platform, plus Paragon and more." },
+  { href: "/work/schema/spending-spotlight", label: "Spending Spotlight", category: "Product Design · Web", year: "2025 - 2026", image: "", preview: "/schema/spotlight/dashboard.png", blurb: "Palettes, onboarding, and structure for an early-stage values-based spending website, each decision shown with its trade-offs." },
 ];
 
-const [mobile, agentic, system] = subProjects;
-
 // A tall still that pans from top to bottom on hover or focus, like scrolling the page.
-function Pan({ src, ratio }: { src: string; ratio: string }) {
+function Pan({ src }: { src: string }) {
   return (
     <div
       aria-hidden
-      className="w-full bg-top transition-[background-position] duration-[6000ms] ease-in-out group-hover:bg-bottom group-focus-visible:bg-bottom motion-reduce:transition-none motion-reduce:group-hover:bg-top"
-      style={{ aspectRatio: ratio, backgroundColor: "#DFE0E1", backgroundImage: `url('${src}')`, backgroundSize: "100% auto", backgroundRepeat: "no-repeat" }}
+      className="absolute inset-0 bg-top transition-[background-position] duration-[6000ms] ease-in-out group-hover:bg-bottom group-focus-visible:bg-bottom motion-reduce:transition-none motion-reduce:group-hover:bg-top"
+      style={{ backgroundColor: "#DFE0E1", backgroundImage: `url('${src}')`, backgroundSize: "100% auto", backgroundRepeat: "no-repeat" }}
     />
   );
 }
@@ -59,54 +58,44 @@ export default function SchemaPage() {
         </Body>
       </Section>
 
-      {/* Three projects, three treatments: a full-bleed panorama, a type-led row, and an offset tall preview */}
+      {/* Four projects, one card each: same preview size, same text order, same link */}
       <section style={{ padding: "0 var(--page-pad-x) 160px" }}>
-        <div className="mx-auto flex max-w-[1200px] flex-col" style={{ gap: "clamp(96px, 12vw, 160px)" }}>
-          {/* 01 Mobile: panorama that breaks out of the column */}
-          <Reveal>
-            <Link href={mobile.href} className="group block" style={{ textDecoration: "none", color: "inherit" }}>
-              <div className="relative left-1/2 w-[min(calc(100vw-32px),1440px)] -translate-x-1/2">
-                <Pan src={mobile.preview!} ratio="21/8" />
-              </div>
-              <div className="mt-8">
-                <p style={{ fontSize: "0.75rem", letterSpacing: "0.18em", textTransform: "uppercase", color: faint, marginBottom: "16px" }}>01</p>
-                <p style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.75rem, 3.4vw, 2.75rem)", fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1 }} className="transition-colors group-hover:text-[#0F6B6D]">{mobile.label}</p>
-                <p style={{ fontSize: "0.875rem", color: faint, marginTop: "8px" }}>{mobile.category} · {mobile.year}</p>
-                <p style={{ fontSize: "1rem", lineHeight: 1.6, color: muted, marginTop: "16px", maxWidth: "40ch" }}>{mobile.blurb}</p>
-              </div>
-            </Link>
-          </Reveal>
-
-          {/* 02 Agentic: text on the left, small artifact on warm gray */}
-          <Reveal>
-            <Link href={agentic.href} className="group grid grid-cols-1 items-end gap-8 md:grid-cols-12" style={{ textDecoration: "none", color: "inherit" }}>
-              <div className="md:col-span-7">
-                <p style={{ fontSize: "0.75rem", letterSpacing: "0.18em", textTransform: "uppercase", color: faint, marginBottom: "16px" }}>02</p>
-                <p style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.75rem, 3.4vw, 2.75rem)", fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1 }} className="transition-colors group-hover:text-[#0F6B6D]">{agentic.label}</p>
-                <p style={{ fontSize: "0.875rem", color: faint, marginTop: "8px" }}>{agentic.category} · {agentic.year}</p>
-                <p style={{ fontSize: "1rem", lineHeight: 1.6, color: muted, marginTop: "16px", maxWidth: "40ch" }}>{agentic.blurb}</p>
-              </div>
-              {/* My merged PRs as tickets; they scroll only while this card is hovered */}
-              <div className="md:col-span-4 md:col-start-9" style={{ aspectRatio: "4/5", backgroundColor: "#A8A6A1", padding: "0 14px" }}>
-                <PrTickets columns={2} />
-              </div>
-            </Link>
-          </Reveal>
-
-          {/* 03 Design System: tall preview offset right, text anchored low on the left */}
-          <Reveal>
-            <Link href={system.href} className="group grid grid-cols-1 items-end gap-8 md:grid-cols-12" style={{ textDecoration: "none", color: "inherit" }}>
-              <div className="order-2 md:order-1 md:col-span-4">
-                <p style={{ fontSize: "0.75rem", letterSpacing: "0.18em", textTransform: "uppercase", color: faint, marginBottom: "16px" }}>03</p>
-                <p style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.75rem, 3.4vw, 2.75rem)", fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1 }} className="transition-colors group-hover:text-[#0F6B6D]">{system.label}</p>
-                <p style={{ fontSize: "0.875rem", color: faint, marginTop: "8px" }}>{system.category} · {system.year}</p>
-                <p style={{ fontSize: "1rem", lineHeight: 1.6, color: muted, marginTop: "16px", maxWidth: "40ch" }}>{system.blurb}</p>
-              </div>
-              <div className="order-1 md:order-2 md:col-span-8 md:-mr-[4vw]">
-                <Pan src={system.preview!} ratio="5/4" />
-              </div>
-            </Link>
-          </Reveal>
+        <div className="mx-auto max-w-[1200px]">
+          <div className="mb-10 flex items-baseline justify-between gap-4" style={{ borderTop: "1px solid rgba(56,56,59,0.16)", paddingTop: "24px" }}>
+            <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.5rem, 2.6vw, 2rem)", fontWeight: 600, letterSpacing: "-0.02em" }}>Projects</h2>
+            <p style={{ fontSize: "0.875rem", color: faint }}>{subProjects.length} case studies</p>
+          </div>
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            {subProjects.map((p, i) => (
+              <li key={p.href}>
+                <Reveal>
+                  <Link href={p.href} className="group block" style={{ textDecoration: "none", color: "inherit" }}>
+                    <div className="relative overflow-hidden" style={{ aspectRatio: "4/3", backgroundColor: "#A8A6A1" }}>
+                      {p.preview ? (
+                        <Pan src={p.preview} />
+                      ) : (
+                        // Agentic Design: my merged PRs as tickets; they scroll only while this card is hovered
+                        <div className="absolute inset-0" style={{ padding: "0 14px" }}>
+                          <PrTickets columns={2} />
+                        </div>
+                      )}
+                    </div>
+                    <div className="mt-6 flex items-baseline gap-4">
+                      <span style={{ fontSize: "0.75rem", letterSpacing: "0.18em", color: faint }}>{String(i + 1).padStart(2, "0")}</span>
+                      <div className="min-w-0">
+                        <h3 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.5rem, 2.6vw, 2rem)", fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1.05 }} className="transition-colors group-hover:text-[#0F6B6D]">{p.label}</h3>
+                        <p style={{ fontSize: "0.875rem", color: faint, marginTop: "8px" }}>{p.category} · {p.year}</p>
+                        <p style={{ fontSize: "1rem", lineHeight: 1.6, color: muted, marginTop: "12px", maxWidth: "46ch" }}>{p.blurb}</p>
+                        <p style={{ fontSize: "0.875rem", fontWeight: 600, marginTop: "16px", color: "#0F6B6D" }}>
+                          View case study <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </CaseStudyPage>

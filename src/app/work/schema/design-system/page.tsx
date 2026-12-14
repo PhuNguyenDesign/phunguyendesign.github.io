@@ -314,7 +314,7 @@ export default function SchemaDesignSystemPage() {
         <Body last>
           By the end, the team had delivered a system of about 55 components on a three-layer token architecture,
           nine prototyped product modules, and a workflow the client’s product managers now use to build
-          prototypes on their own. I contributed 20 merged pull requests to that effort.
+          prototypes on their own. I contributed 32 components, five of the modules, and 29 merged pull requests to that effort.
         </Body>
       </Section>
 
